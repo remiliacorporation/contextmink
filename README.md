@@ -1,20 +1,21 @@
 # contextmink (Archived)
 
 > [!IMPORTANT]
-> **Status: Archived (December 2026).** Contextmink is no longer developed or installed as a default agent skill. Existing pinned releases (`0.16.0`) remain available for historical consumers, and no further features or setup surfaces will be added.
+> **Contextmink was archived in December 2026** and is no longer actively developed. Existing releases (`0.16.0`) remain available for historical users, but no new features or integrations will be added.
 >
-> ### Why Contextmink was archived
-> 1. **Superseded by modern harnesses:** Late-2026 coding-agent harnesses (Antigravity, Claude Code, Codex, Pi, OpenCode, Cursor) enforce bounded `read`, `grep`/`rg`, and `find` natively, isolate noisy reads inside subagents, and manage context compaction directly.
-> 2. **Net-negative token economics on routine work:** Measured against `rg` on real multi-thousand-file repositories, wrapping routine searches in verbose `CONTEXTMINK_RECEIPT` envelopes and skip telemetry amplified transcript bytes by ~4× while adding ~1,350 tokens of skill overhead and slower wall-clock scans (caused by serial per-file OS identity deduplication, which also triggered volatile-directory aborts).
-> 3. **Seven tools in one setup wrapper:** Bundling filesystem indexing, heuristic multi-language outlining, structured querying, process supervision, shell guardrails, a Windows argv bridge, and a ~3,000-LOC installation manager inside one generic retrieval CLI created maintenance drag out of proportion to its remaining value.
+> ### Why it was archived
 >
-> ### Where the surviving ideas live
-> Contextmink's core insight—**distinguishing complete vs. bounded scope, keeping evidence limits explicit, and knowing when prior evidence stops applying**—was not wrong; it was aimed at the wrong layer (routine file reading instead of durable engineering commitments):
+> Contextmink was originally built to stop coding agents from flooding their context windows when searching repositories, reading large files, or running noisy commands.
 >
-> - **[Papertiger](https://github.com/virtualonno/papertiger)** now owns the durable concepts that remain high-value: **revision-aware evidence applicability and conservative invalidation** (knowing which recorded proofs and decisions still hold after code changes), **four independent evidence judgments** (integrity, applicability, outcome, authority), and **answer-first bounded agent projections** that spend zero tokens on ordinary complete results and 5–15 tokens on explicit truncation/scope markers.
-> - **Portable process-tree supervision** (suspended Windows Job Object attachment and POSIX process-group reaping) belongs in host/execution infrastructure such as Dracomink's `engine/process-containment`, not a retrieval wrapper.
-> - **Windows PowerShell ↔ Git Bash argument preservation and destructive-command tripwires** belong beneath the agent as invisible host/harness execution boundaries rather than model-facing skills.
-> - **Read-only SQLite and JSONL inspection** remain viable only as narrow domain utilities (`sqlite3`, `jq`, or domain-owned tools), not a universal transcript guard.
+> Since then, modern coding-agent harnesses (Claude Code, Codex, Antigravity, Pi, OpenCode, Cursor) have solved that layer natively: they enforce bounded file reads and searches out of the box, isolate large outputs in subagents, and manage compaction directly. Wrapping everyday `rg` and file lookups in an extra CLI and JSON receipt envelope started adding latency and extra tokens instead of saving them, while bundling search, outlining, querying, process supervision, shell guardrails, and a Windows bridge into one tool created more maintenance overhead than value.
+>
+> ### Where the enduring ideas moved
+>
+> The underlying principle—**keeping evidence boundaries explicit and knowing when prior evidence stops applying**—still matters, just at the project-planning layer rather than everyday file reading:
+>
+> - **[Papertiger](https://github.com/remiliacorporation/papertiger)** carries those ideas forward for durable engineering work: revision-aware evidence verification that detects when later Git commits invalidate prior proofs, separate evidence judgments (integrity, applicability, outcome, authority), and compact agent-facing views that surface truncation and scope limits without boilerplate.
+> - **Process-tree supervision, Windows shell argument bridges, and destructive-command guards** belong in host execution infrastructure beneath the agent rather than in a model-facing retrieval CLI.
+> - **Ad-hoc JSON and SQLite inspection** is better served directly by standard tools (`jq`, `sqlite3`, or domain-specific utilities).
 
 ---
 

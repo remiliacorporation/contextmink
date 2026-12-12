@@ -1,6 +1,6 @@
 # Contextmink — Agent Instructions (Archived)
 
-> **Archived (December 2026).** This repository is frozen and no longer used as a default agent retrieval tool. Its surviving concepts—revision-aware evidence applicability, explicit scope limits, and answer-first bounded projections—now live in **Papertiger** (`https://github.com/virtualonno/papertiger`). Do not add new retrieval commands, skills, or setup surfaces here; make changes only for explicit archival or critical maintenance requested by the operator.
+> **Archived (December 2026).** This repository is frozen and no longer used as a default agent retrieval tool. Its surviving concepts—revision-aware evidence applicability, explicit scope limits, and compact agent projections—now live in **Papertiger** (`https://github.com/remiliacorporation/papertiger`). Do not add new retrieval commands, skills, or setup surfaces here; make changes only for explicit archival or critical maintenance requested by the operator.
 
 Small Rust CLI plus a Windows process bridge for bounded, machine-readable
 repository inspection and command capture. This checkout is the standalone
